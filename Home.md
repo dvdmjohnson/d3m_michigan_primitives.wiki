@@ -22,3 +22,34 @@ This section keeps track of the expected performance of each pipeline, as well a
 | SSCADMMOneHundredPlantsMarginPipeline | NORMALIZED_MUTUAL_INFORMATION | 0.6651953038636657 | 0.816731 | d040be3fc7070669a081df53d9e5117a2349234d |
 | SSCCVXOneHundredPlantsMarginPipeline | NORMALIZED_MUTUAL_INFORMATION | 0.7627863380916519 | 0.816731 | d040be3fc7070669a081df53d9e5117a2349234d |
 | SSCOMPOneHundredPlantsMarginPipeline | NORMALIZED_MUTUAL_INFORMATION | 0.5807331371730341 | 0.816731 | d040be3fc7070669a081df53d9e5117a2349234d |
+
+# Baseline methods
+
+This section describes the baseline algorithm for each dataset of interest.
+
+## 196_autoMpg_MIN_METADATA
+1. Impute missing values, normalize numerical values, etc.
+2. Select features from lasso regression with scikit-learn
+	* [Lasso](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.Lasso.html)
+	* [SelectFromModel](https://scikit-learn.org/stable/modules/generated/sklearn.feature_selection.SelectFromModel.html)
+3. Fit selected features with SGD linear regressor
+	* [SGDRegressor](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.SGDRegressor.html)
+
+## LL0_207_autoPrice_MIN_METADATA
+1. Impute missing values, normalize numerical values, etc.
+2. Selects some top-performing features using SelectPercentile from scikit-learn
+	* [SelectPercentile](https://scikit-learn.org/stable/modules/feature_selection.html#univariate-feature-selection)
+3. Fit selected features with SGD linear regressor
+	* [SGDRegressor](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.SGDRegressor.html)
+
+## 1491_one_hundred_plants_margin_clust
+1. Impute missing values, normalize numerical values, etc.
+2. Do K-means with 100 clusters with scikit-learn
+	* [KMeans](https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html)
+
+## 22_handgeometry_MIN_METADATA
+1. Subtract mean hand image
+2. Extract `pool5/7x7_s1` activations from DeepHand DNN model via Caffe
+	* [DeepHand](https://engineering.purdue.edu/cdesign/wp/deephand-robust-hand-pose-estimation/)
+3. Fit activations with SVR
+	* [SVR](https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVR.html)
