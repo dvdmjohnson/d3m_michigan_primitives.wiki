@@ -25,7 +25,7 @@ This section keeps track of the expected performance of each pipeline, as well a
 
 # Baseline methods
 
-This section describes the baseline algorithm for each dataset of interest.
+This section describes the baseline algorithm for each dataset of interest. These were determined from reading the "solution" folder inside each dataset. For example, the baseline for `196_autoMpg_MIN_METADATA` was found under `/z/mid/D3M/datasets/seed_datasets_current/196_autoMpg_MIN_METADATA/196_autoMpg_solution`.
 
 ## 196_autoMpg_MIN_METADATA
 1. Impute missing values, normalize numerical values, etc.
