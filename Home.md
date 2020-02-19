@@ -53,3 +53,22 @@ This section describes the baseline algorithm for each dataset of interest.
 	* [DeepHand](https://engineering.purdue.edu/cdesign/wp/deephand-robust-hand-pose-estimation/)
 3. Fit activations with SVR
 	* [SVR](https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVR.html)
+
+# How to print from a primitive when running a pipeline
+
+1. Add the following in the script header (in/near the beginning):
+
+    ```python
+    import logging
+    logger = logging.getLogger(__name__)
+    ```
+
+2. Use the following to print something to the logger:
+
+    ```python
+    logger.warn('hello world')
+    ```
+
+    * Logging level must be "warn" or greater (i.e., `warn()`, `error()`, or `critical()`) to appear. More information on these methods can be found [here](https://docs.python.org/3/library/logging.html).
+    * Don't forget to cast arguments as strings, e.g., `logger.warn(str(X))` if `X` is a numpy array.
+
