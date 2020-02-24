@@ -56,7 +56,7 @@ This section describes the baseline algorithm for each dataset of interest. Thes
 
 # How to print from a primitive when running a pipeline
 
-These instructions only work when used inside a primitive definition, NOT a pipeline definition.
+These instructions only work when used inside a primitive definition ([example](https://github.com/dvdmjohnson/d3m_michigan_primitives/blob/master/spider/unsupervised_learning/grasta/grasta.py)), NOT a pipeline definition ([example](https://github.com/dvdmjohnson/d3m_michigan_primitives/blob/master/spider/pipelines/GRASTAAutoMPGPipeline.py)).
 
 1. Add the following in the script header (in/near the beginning):
 
