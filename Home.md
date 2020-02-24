@@ -56,6 +56,8 @@ This section describes the baseline algorithm for each dataset of interest. Thes
 
 # How to print from a primitive when running a pipeline
 
+These instructions only work when used inside a primitive definition, NOT a pipeline definition.
+
 1. Add the following in the script header (in/near the beginning):
 
     ```python
